@@ -23,7 +23,7 @@ export default function Privacy() {
       {/* Content */}
       <div className="max-w-2xl w-full bg-zinc-900/50 rounded-2xl p-8 space-y-8">
         <p className="text-zinc-400 text-sm">
-          Effective October 9, 2026.
+          Effective November 29, 2026.
         </p>
 
         <p className="text-zinc-300 text-lg leading-relaxed">
@@ -148,6 +148,7 @@ export default function Privacy() {
             unless stated otherwise, so it sees your IP address.
           </p>
           <ul className="space-y-2 text-zinc-400 ml-4">
+            <li><strong className="text-white">BasicSwap peer-to-peer trades.</strong> Offers and bids travel through the selected relay. When you approve deposit monitoring, your selected wallet backend receives the joint private view key for this swap and can recognize deposits to its address. A separate funding fee check sends your XMR or WOW wallet address and private view key to the selected backend, which can see incoming payments to that wallet. Neither view key can spend funds.</li>
             <li><strong className="text-white">Trocador</strong> (<code>api.trocador.app</code>), when you choose it: the pair and amount for a quote, and your receive and refund addresses when you confirm. Our backend records the swap so its status can be followed. Trocador&apos;s policy lives at <a className="text-[#fbeb0a] hover:underline" href="https://trocador.app/en/privacypolicy/" target="_blank" rel="noopener noreferrer">trocador.app/en/privacypolicy/</a>.</li>
             <li><strong className="text-white">THORChain</strong>, through Liquify&apos;s public gateway (<code>gateway.liquify.com</code>), when you tap the THORChain card: a pool and vault lookup. A quote sends the pair and amount; confirming sends your receive address and, for a Monero deposit, your refund address; status checks send the deposit&apos;s transaction id. This does not pass through our backend. The swap instruction, including those addresses, is also written into the deposit transaction itself, so it is public on chain.</li>
             <li><strong className="text-white">NonLogs</strong>, only when the backend you use offers it: the pair, amount, payout address and refund address pass through that backend to NonLogs, which keeps them under the backend operator&apos;s NonLogs account. Your IP address does not reach NonLogs. The backend keeps a record linking your account to the swap for 90 days, without addresses or amounts.</li>
@@ -188,6 +189,19 @@ export default function Privacy() {
             <li><strong className="text-white">Tips to a Nostr identity:</strong> these travel as gift-wrapped messages on Nostr relays. The key that claims the tip is sealed a second time between sender and recipient, so neither a relay nor a website you have granted Nostr access can read it, and the wallet refuses to decrypt its own tip messages for websites.</li>
           </ul>
 
+          <h3 className="text-lg font-semibold text-white mt-6 mb-3">Public rooms and feeds</h3>
+          <p className="text-zinc-400">
+            Public room messages and feed posts include your public Nostr key and the content you publish.
+            The relays you choose can store and distribute those events. Other people can read or copy them.
+            Removing a relay from your wallet does not delete copies already held elsewhere.
+          </p>
+          <h3 className="text-lg font-semibold text-white mt-6 mb-3">Optional desktop connection</h3>
+          <p className="text-zinc-400">
+            On macOS, the Chrome extension asks for native messaging permission when you choose a desktop check.
+            It sends the installed local companion a version and action to check whether Smirk Desktop is available
+            or ask which chains its configured backend supports over Tor. These requests contain no wallet keys,
+            addresses or transactions. The connection grants no signing authority.
+          </p>
           <h3 className="text-lg font-semibold text-white mt-6 mb-3">J. IP Addresses</h3>
           <p className="text-zinc-400 mb-3">
             Like any internet server, our backend receives your device&apos;s IP address with
@@ -243,7 +257,7 @@ export default function Privacy() {
             <li><strong className="text-[#fbeb0a]">Encrypted:</strong> All tip payloads are encrypted on your device.</li>
             <li><strong className="text-[#fbeb0a]">Identity:</strong> We only store your Social ID to help people find your public key.</li>
             <li><strong className="text-[#fbeb0a]">Dapps:</strong> The <code>window.smirk</code> API is opt-in per origin, revocable per origin, and can be turned off globally in Settings.</li>
-            <li><strong className="text-[#fbeb0a]">Swaps:</strong> Optional and opt-in through Trocador, THORChain (via Liquify) or NonLogs. Opening the Swap tab contacts no provider. We never operate an exchange, but we earn a commission from Trocador and NonLogs that is already in the quoted rate.</li>
+            <li><strong className="text-[#fbeb0a]">Swaps:</strong> Optional and opt-in through BasicSwap, Trocador, THORChain (via Liquify) or NonLogs. Opening the Swap tab contacts no provider. We never operate an exchange, but we earn a commission from Trocador and NonLogs that is already in the quoted rate.</li>
             <li><strong className="text-[#fbeb0a]">Identity:</strong> An optional Smirk username + your linked Nostr key (npub) are public — they back your name@smirk.cash handle. No username, no listing.</li>
             <li><strong className="text-[#fbeb0a]">Messaging:</strong> Optional end-to-end encrypted DMs over Nostr. Relays (ours or public) carry only ciphertext they can&apos;t read; a relay we run keeps encrypted messages ~30 days.</li>
             <li><strong className="text-[#fbeb0a]">Self-hostable:</strong> The v0.3 backend is open source — run your own and none of this backend data touches us.</li>
@@ -257,7 +271,7 @@ export default function Privacy() {
             Some features connect you to independent third parties operated by others,
             not by us: Trocador, THORChain through Liquify&apos;s gateway, NonLogs (through
             our backend), and Neroswap price lookups for swaps, the Electrum/Fulcrum servers
-            noted above, the public Nostr relays that carry optional messaging, the block explorers
+            noted above, the Nostr relays that carry swap messages, public posts and optional encrypted messages, the block explorers
             opened by &quot;view on explorer&quot; links, and any site you connect to
             through the <code>window.smirk</code> interface. Where your device contacts
             these endpoints directly (everything except NonLogs), each can see your IP address alongside whatever the
